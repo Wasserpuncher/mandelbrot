@@ -65,6 +65,12 @@ class TestKnownMembership(unittest.TestCase):
                     f"{c} ({desc}) should be OUT of the set",
                 )
 
+    def test_escape_on_last_update(self):
+        self.assertFalse(m.in_set(3 + 0j, 1))
+        self.assertTrue(m.in_set(2 + 0j, 1))
+        self.assertFalse(m.in_set(2 + 0j, 2))
+        self.assertTrue(m.in_set(0j, 1))
+
     def test_c0_never_escapes(self):
         # z stays exactly 0 forever.
         self.assertEqual(m.escape_count(0 + 0j, MAX_ITER), MAX_ITER)
