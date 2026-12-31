@@ -52,7 +52,9 @@ def escape_count(c: complex, max_iter: int) -> int:
 
 def in_set(c: complex, max_iter: int) -> bool:
     """True if ``c`` does not escape within ``max_iter`` iterations."""
-    return escape_count(c, max_iter) == max_iter
+    # escape_count checks z before each update and caps the result at its limit.
+    # Include the check of z after the final requested update.
+    return escape_count(c, max_iter + 1) > max_iter
 
 
 def in_main_cardioid(c: complex) -> bool:
